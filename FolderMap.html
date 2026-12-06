@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Folder Map · NexusIntel</title>
+<style>
+:root{font:16px/1.6 system-ui,sans-serif;color:#173a31;background:#fafbf6}*{box-sizing:border-box}
+main{max-width:52rem;margin:6vh auto;padding:0 1.2rem}h1{font-size:clamp(2.4rem,8vw,4.6rem);line-height:1;margin:.3em 0}
+p{max-width:64ch}input{font:inherit;max-width:100%}input::file-selector-button{background:#185e49;color:white;padding:.7em 1em;border:0;border-radius:.4em}
+label{display:block;font-weight:650;margin:1.5em 0 .4em}table{border-collapse:collapse;width:100%;margin:1em 0}th,td{text-align:right;padding:.5em;border-bottom:1px solid #c9d7ca;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left;overflow-wrap:anywhere}
+</style>
+<main>
+<p>NexusIntel Software Lab · 1.1.0</p>
+<h1>Folder Map</h1>
+<p id="intro">Pick a folder to compare its subfolders by total file size. The calculation uses file names and sizes on this device.</p>
+<label for="folder" id="label">Choose a folder on this device</label>
+<input id="folder" type="file" webkitdirectory multiple>
+<p role="status" aria-live="polite" id="status"></p>
+<table hidden><thead><tr><th id="name">Folder</th><th>Bytes</th><th id="count">Files</th></tr></thead><tbody></tbody></table>
+<p id="limits">Totals cover files supplied by your browser. Empty folders and inaccessible entries may be omitted. Files directly inside the selected folder appear together. Sizes are logical bytes.</p>
+</main>
+<script>
+"use strict";
+const ko = navigator.language.startsWith("ko");
+const tr = (en, kr) => ko ? kr : en;
+function summarize(files) {
+  const groups = new Map();
+  for (const file of files) {
+    const parts = file.webkitRelativePath.split("/");
+    const key = parts.length > 2 ? parts[1] : null;
+    const row = groups.get(key) || {name:key, bytes:0, count:0};
+    row.bytes += file.size;
+    row.count++;
+    groups.set(key, row);
+  }
+  return Array.from(groups.values()).sort((a,b) => b.bytes-a.bytes || String(a.name).localeCompare(String(b.name)));
+}
+const get = id => document.getElementById(id);
+if (ko) {
+  document.documentElement.lang="ko";
+  get("intro").textContent="폴더를 선택하면 하위 폴더별 파일 크기의 합계를 비교할 수 있습니다. 이 기기에서 파일 이름과 크기만 읽습니다.";
+  get("label").textContent="이 기기에서 폴더 선택";
+  get("name").textContent="폴더"; get("count").textContent="파일 수";
+  get("limits").textContent="브라우저가 제공한 파일만 집계합니다. 빈 폴더와 접근할 수 없는 항목은 빠질 수 있습니다. 선택한 폴더 바로 아래의 파일은 한 줄로 모읍니다. 크기는 파일의 논리적 바이트 수입니다.";
+}
+const picker = get("folder");
+if (!("webkitdirectory" in picker)) {
+  picker.disabled = true;
+  get("status").textContent = tr("Open this file in a desktop browser with folder selection, such as Edge or Chrome.", "폴더 선택을 지원하는 데스크톱 Edge 또는 Chrome에서 이 파일을 여세요.");
+}
+picker.addEventListener("change", () => {
+  const rows = summarize(picker.files);
+  const body = document.querySelector("tbody");
+  body.replaceChildren();
+  for (const group of rows) {
+    const row = body.insertRow();
+    for (const value of [group.name ?? tr("[Top-level files]","[폴더 바로 아래 파일]"), group.bytes.toLocaleString(), group.count.toLocaleString()]) {
+      row.insertCell().textContent = value;
+    }
+  }
+  document.querySelector("table").hidden = rows.length === 0;
+  get("status").textContent = tr("Files counted: ", "집계한 파일 수: ") + picker.files.length.toLocaleString();
+});
+</script>
+</html>
