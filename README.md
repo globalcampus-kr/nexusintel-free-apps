@@ -1,4 +1,18 @@
-﻿# NexusIntel Free Apps
+# NexusIntel Free Apps
+
+## Duplicate File Finder 1.0.0
+
+List files with identical contents before a backup or cleanup, even when their names differ. Runs offline in desktop Chrome or Edge. Nothing is deleted or moved.
+
+[Download the ZIP and verify its checksum](https://nexusintel-report.com/apps/en/duplicate-finder/download/) · [한국어 사용 안내](https://nexusintel-report.com/apps/duplicate-finder/)
+
+1. Extract the ZIP and open DuplicateFinder.html.
+2. Choose a folder and press Scan. Files with the same size are compared by SHA-256.
+3. Read the groups or export a CSV. Check the originals before deleting anything.
+
+Example with made-up files: `a.txt` and `sub/b.txt` that both contain `hello` appear in group 1. A different file of the same size does not.
+
+Files over 64 MiB and read errors are listed as skipped. Empty folders and unreadable files may be missing. DuplicateFinder.html is the complete source (MIT).
 
 ## Folder Map 1.1.0
 
