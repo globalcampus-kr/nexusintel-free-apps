@@ -4,7 +4,7 @@
 
 Join several PDFs, keep only the pages you need, or split every N pages. Runs offline in desktop Chrome or Edge. Nothing is uploaded and the originals are not changed.
 
-[Download the ZIP and verify its checksum](https://nexusintel-report.com/apps/en/pdf-merge-split/download/) · [한국어 사용 안내](https://nexusintel-report.com/apps/pdf-merge-split/)
+[Download the ZIP and verify its checksum](https://nexusintel-report.com/apps/en/pdf-merge-split/download/) · [Korean guide](https://nexusintel-report.com/apps/pdf-merge-split/)
 
 Example with made-up files: pages 1,3 of a 3-page contract plus a 2-page appendix become one 4-page PDF.
 
@@ -12,13 +12,13 @@ Password-protected PDFs are not supported. Bookmarks and titles are dropped, fil
 
 ## Image Resizer 1.0.0
 
-Resize a batch of photos and save them as JPEG, PNG or WebP without uploading them. [Download](https://nexusintel-report.com/apps/en/image-resizer/download/) · [한국어 사용 안내](https://nexusintel-report.com/apps/image-resizer/)
+Resize a batch of photos and save them as JPEG, PNG or WebP without uploading them. [Download](https://nexusintel-report.com/apps/en/image-resizer/download/) · [Korean guide](https://nexusintel-report.com/apps/image-resizer/)
 
 ## Duplicate File Finder 1.0.0
 
 List files with identical contents before a backup or cleanup, even when their names differ. Runs offline in desktop Chrome or Edge. Nothing is deleted or moved.
 
-[Download the ZIP and verify its checksum](https://nexusintel-report.com/apps/en/duplicate-finder/download/) · [한국어 사용 안내](https://nexusintel-report.com/apps/duplicate-finder/)
+[Download the ZIP and verify its checksum](https://nexusintel-report.com/apps/en/duplicate-finder/download/) · [Korean guide](https://nexusintel-report.com/apps/duplicate-finder/)
 
 1. Extract the ZIP and open DuplicateFinder.html.
 2. Choose a folder and press Scan. Files with the same size are compared by SHA-256.
@@ -32,7 +32,7 @@ Files over 64 MiB and read errors are listed as skipped. Empty folders and unrea
 
 See which subfolders contain the most bytes before archiving a project. Folder Map totals file counts and sizes locally in desktop Edge or Chrome. No installation or account is required.
 
-[Use in your browser](https://nexusintel-report.com/apps/folder-map/open/) · [Download the offline ZIP and verify its checksum](https://nexusintel-report.com/apps/en/folder-map/download/) · [Request a tool](https://nexusintel-report.com/apps/en/request/) · [한국어 사용 안내](https://nexusintel-report.com/apps/folder-map/)
+[Use in your browser](https://nexusintel-report.com/apps/folder-map/open/) · [Download the offline ZIP and verify its checksum](https://nexusintel-report.com/apps/en/folder-map/download/) · [Request a tool](https://nexusintel-report.com/apps/en/request/) · [Korean guide](https://nexusintel-report.com/apps/folder-map/)
 
 1. Extract the release ZIP and open FolderMap.html in your browser.
 2. Choose a folder. The largest subfolder appears first. Files directly inside the selected folder appear together.
