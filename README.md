@@ -1,6 +1,6 @@
 # NexusIntel Free Apps
 
-## PDF Merge & Split 1.0.0
+## PDF Merge & Split 1.0.1
 
 Join several PDFs, keep only the pages you need, or split every N pages. Runs offline in desktop Chrome or Edge. Nothing is uploaded and the originals are not changed.
 
@@ -10,11 +10,11 @@ Example with made-up files: pages 1,3 of a 3-page contract plus a 2-page appendi
 
 Password-protected PDFs are not supported. Bookmarks and titles are dropped, fillable forms stop working as forms, and digital signatures stop being valid. PdfMergeSplit.html includes pdf-lib 1.17.1; see THIRD_PARTY_NOTICES.txt.
 
-## Image Resizer 1.0.0
+## Image Resizer 1.0.1
 
 Resize a batch of photos and save them as JPEG, PNG or WebP without uploading them. [Download](https://nexusintel-report.com/apps/en/image-resizer/download/) · [Korean guide](https://nexusintel-report.com/apps/image-resizer/)
 
-## Duplicate File Finder 1.0.0
+## Duplicate File Finder 1.0.1
 
 List files with identical contents before a backup or cleanup, even when their names differ. Runs offline in desktop Chrome or Edge. Nothing is deleted or moved.
 
