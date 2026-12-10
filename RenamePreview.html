@@ -1,0 +1,97 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bulk Rename Preview</title><style>body{font:16px system-ui;max-width:960px;margin:2rem auto;padding:0 1rem;line-height:1.5}button,input,select{font:inherit;min-height:44px;margin:.25rem 0;box-sizing:border-box}input[type=text],input[type=number],select{width:100%;padding:0 .5rem}input[type=checkbox]{min-height:0;width:1.25rem;height:1.25rem}fieldset{border:1px solid #aaa;margin:.75rem 0;padding:.5rem 1rem}legend{font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.25rem 1rem}label{display:block}table{border-collapse:collapse;width:100%;overflow-wrap:anywhere;font-size:14px}td,th{border:1px solid #aaa;padding:.35rem;text-align:left;vertical-align:top}tr.bad td{background:#fde8e8}tr.same td{color:#666}#status{white-space:pre-wrap;font-weight:600}#lang{text-align:right}#lang button{min-height:44px;min-width:44px}#lang button[aria-pressed=true]{font-weight:700;text-decoration:underline}.note{color:#444;font-size:14px}</style><nav id="lang" aria-label="Language"><button type="button" lang="en" aria-pressed="true">English</button> <button type="button" lang="ko" aria-pressed="false">한국어</button></nav><h1>Bulk Rename Preview</h1><p data-ko="폴더를 고르고 이름 바꾸기 규칙을 정하면 바꾸기 전과 후의 이름을 표로 보여 줍니다. 충돌과 쓸 수 없는 이름도 미리 알려 줍니다. 이 도구는 파일을 바꾸거나 옮기거나 업로드하지 않습니다.">Choose a folder and set your rename rules. The table shows every name before and after, and flags clashes and names Windows will not accept. This tool never renames, moves or uploads a file.</p><p class="note" data-ko="데스크톱 Chrome 또는 Edge 권장. 브라우저가 '업로드'라고 묻는 창은 파일 이름을 화면으로 읽어 오는 단계이며 서버로 보내지 않습니다. 폴더 안 파일 이름만 읽고 내용은 읽지 않습니다.">Desktop Chrome or Edge recommended. The browser may word its folder prompt as an upload; the page only reads file names on your computer and sends nothing anywhere. File contents are never read.</p><label><span data-ko="폴더 선택">Choose folder</span> <input id="files" type="file" webkitdirectory multiple></label><button id="sample" type="button" data-ko="예시 이름으로 해 보기 (가상 파일)">Try example names (made-up files)</button>
+<fieldset><legend data-ko="1. 찾아서 바꾸기">1. Find and replace</legend><div class="grid"><label><span data-ko="찾을 글자">Find</span> <input id="find" type="text" autocomplete="off"></label><label><span data-ko="바꿀 글자 (비우면 삭제)">Replace with (empty removes it)</span> <input id="repl" type="text" autocomplete="off"></label></div><label><input id="ic" type="checkbox" checked> <span data-ko="대소문자 구분 없이 찾기">Ignore upper/lower case</span></label></fieldset>
+<fieldset><legend data-ko="2. 공백과 대소문자">2. Spaces and letter case</legend><div class="grid"><label><span data-ko="공백">Spaces</span> <select id="spaces"><option value="keep" data-ko="그대로">Keep</option><option value="tidy" data-ko="앞뒤 공백 제거, 연속 공백 하나로">Trim and collapse</option><option value="dash" data-ko="하이픈(-)으로 바꾸기">Replace with hyphen (-)</option><option value="under" data-ko="밑줄(_)로 바꾸기">Replace with underscore (_)</option><option value="none" data-ko="공백 모두 지우기">Remove all spaces</option></select></label><label><span data-ko="대소문자">Letter case</span> <select id="casemode"><option value="keep" data-ko="그대로">Keep</option><option value="lower" data-ko="모두 소문자">lower case</option><option value="upper" data-ko="모두 대문자">UPPER CASE</option><option value="title" data-ko="단어 첫 글자만 대문자">Title Case</option></select></label></div></fieldset>
+<fieldset><legend data-ko="3. 번호 붙이기">3. Numbering</legend><label><input id="num" type="checkbox"> <span data-ko="번호 붙이기 (폴더마다 이름 순서대로 다시 시작)">Add numbers (restart in each folder, in name order)</span></label><div class="grid"><label><span data-ko="시작 번호">Start at</span> <input id="start" type="number" value="1" min="0" max="999999999"></label><label><span data-ko="자릿수 (앞을 0으로 채움)">Digits (zero padded)</span> <input id="pad" type="number" value="3" min="1" max="10"></label><label><span data-ko="번호 위치">Number position</span> <select id="pos"><option value="suffix" data-ko="이름 뒤">After the name</option><option value="prefix" data-ko="이름 앞">Before the name</option><option value="only" data-ko="이름을 번호로 바꾸기">Replace the name</option></select></label><label><span data-ko="구분 글자">Separator</span> <input id="sep" type="text" value="-" maxlength="5" autocomplete="off"></label></div></fieldset>
+<fieldset><legend data-ko="4. 앞뒤에 글자 붙이기 (확장자 앞)">4. Add text (before the extension)</legend><div class="grid"><label><span data-ko="앞에 붙일 글자">Prefix</span> <input id="prefix" type="text" autocomplete="off"></label><label><span data-ko="뒤에 붙일 글자">Suffix</span> <input id="suffix" type="text" autocomplete="off"></label></div></fieldset>
+<p class="note" data-ko="적용 순서: 찾아서 바꾸기 → 공백 → 대소문자 → 번호 → 앞뒤 글자. 확장자(.jpg 등)는 바뀌지 않습니다.">Order: find and replace, spaces, letter case, numbers, then prefix and suffix. The extension (.jpg and so on) never changes.</p>
+<button id="export" type="button" disabled data-ko="CSV 저장">Download CSV</button><p id="status" role="status"></p><div id="results"></div><script>
+'use strict';
+let LANG=typeof navigator!=='undefined'&&/^ko/i.test(navigator.language||'')?'ko':'en';
+const tr=(en,ko)=>LANG==='ko'?ko:en;
+const MAX_ROWS=1000,MAX_NAME=255,MAX_FILES=50000;
+const RESERVED=new Set(['CON','PRN','AUX','NUL','COM1','COM2','COM3','COM4','COM5','COM6','COM7','COM8','COM9','LPT1','LPT2','LPT3','LPT4','LPT5','LPT6','LPT7','LPT8','LPT9']);
+const SAMPLE=['Trip/IMG_0042.JPG','Trip/IMG_0007.JPG','Trip/img_0007 (copy).jpg','Trip/Day 2 beach.PNG','Trip/notes.txt','Trip/Day 1/IMG_0001.JPG','Trip/Day 1/IMG_0002.JPG','Trip/Day 1/final report.docx','Trip/Day 1/Final Report.docx'];
+const REASON={chars:['contains a character Windows does not allow (< > : " / \\ | ? *)','Windows에서 쓸 수 없는 글자가 있음 (< > : " / \\ | ? *)'],hidden:['contains a hidden direction character','숨은 방향 제어 문자가 있음'],empty:['the name would be empty','이름이 비게 됨'],trail:['ends with a dot or a space','점이나 공백으로 끝남'],reserved:['reserved Windows name','Windows 예약 이름'],long:['longer than 255 characters','255자 초과'],clash:['same final name as another file in this folder (case ignored)','같은 폴더의 다른 파일과 최종 이름이 같음 (대소문자 무시)']};
+const STATUS={ok:['Will change','바뀜'],same:['Unchanged','그대로'],bad:['Problem','문제']};
+const collator=new Intl.Collator(undefined,{numeric:true,sensitivity:'base'});
+function splitName(name){const i=name.lastIndexOf('.');return i>0?[name.slice(0,i),name.slice(i)]:[name,'']}
+function splitPath(p){const i=p.lastIndexOf('/');return i<0?['',p]:[p.slice(0,i),p.slice(i+1)]}
+function escapeRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
+function titleCase(s){return s.toLowerCase().replace(/(^|[\s_\-.()\[\]])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase())}
+function applyRules(base,r,n){
+  let s=base;
+  if(r.find)s=s.replace(new RegExp(escapeRe(r.find),r.ic?'gi':'g'),()=>r.repl);
+  if(r.spaces==='tidy')s=s.replace(/\s+/g,' ').trim();else if(r.spaces==='dash')s=s.replace(/\s+/g,'-');else if(r.spaces==='under')s=s.replace(/\s+/g,'_');else if(r.spaces==='none')s=s.replace(/\s+/g,'');
+  if(r.caseMode==='lower')s=s.toLowerCase();else if(r.caseMode==='upper')s=s.toUpperCase();else if(r.caseMode==='title')s=titleCase(s);
+  if(r.num){const d=String(n).padStart(r.pad,'0');s=r.pos==='prefix'?d+r.sep+s:r.pos==='only'?d:s+r.sep+d}
+  return r.prefix+s+r.suffix;
+}
+function problem(base,ext){
+  const full=base+ext;
+  if(base==='')return 'empty';
+  if(/[<>:"\/\\|?*\u0000-\u001f]/.test(full))return 'chars';
+  if(/[‎‏‪-‮⁦-⁩]/.test(full))return 'hidden';
+  if(/[. ]$/.test(full))return 'trail';
+  if(RESERVED.has(base.split('.')[0].toUpperCase()))return 'reserved';
+  if(full.length>MAX_NAME)return 'long';
+  return '';
+}
+// paths: relative paths with "/" (as the browser gives them). Returns rows sorted by folder, then name.
+function planRenames(paths,rules){
+  const items=paths.map(p=>{const [dir,name]=splitPath(p);return {dir,name}});
+  items.sort((a,b)=>collator.compare(a.dir,b.dir)||collator.compare(a.name,b.name)||(a.name<b.name?-1:a.name>b.name?1:0));
+  const counter=new Map(),rows=[];
+  for(const it of items){
+    const seen=counter.get(it.dir)||0;counter.set(it.dir,seen+1);
+    const [base,ext]=splitName(it.name);
+    const newBase=applyRules(base,rules,rules.start+seen);
+    const row={dir:it.dir,before:it.name,after:newBase+ext,status:newBase+ext===it.name?'same':'ok',reason:''};
+    if(row.status==='ok'){const why=problem(newBase,ext);if(why){row.status='bad';row.reason=why}}
+    rows.push(row);
+  }
+  const owners=new Map();
+  for(const row of rows){const key=row.dir+'\u0000'+row.after.normalize('NFC').toLowerCase();owners.set(key,(owners.get(key)||0)+1)}
+  for(const row of rows){if(row.status==='ok'&&owners.get(row.dir+'\u0000'+row.after.normalize('NFC').toLowerCase())>1){row.status='bad';row.reason='clash'}}
+  return rows;
+}
+function summary(rows){const c={ok:0,same:0,bad:0};for(const r of rows)c[r.status]++;return c}
+function csvCell(value){let s=String(value);if(/^[\s\u0000-\u001f]*[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
+function csvText(rows){const head=tr(['Folder','Before','After','Status','Reason'],['폴더','바꾸기 전','바꾼 후','상태','이유']);const body=rows.map(r=>[r.dir,r.before,r.after,tr(...STATUS[r.status]),r.reason?tr(...REASON[r.reason]):'']);return '﻿'+[head,...body].map(r=>r.map(csvCell).join(',')).join('\r\n')}
+function readRules(){
+  const v=id=>document.getElementById(id);
+  const int=(el,lo,hi,d)=>{const n=parseInt(el.value,10);return Number.isFinite(n)?Math.min(hi,Math.max(lo,n)):d};
+  return {find:v('find').value,repl:v('repl').value,ic:v('ic').checked,spaces:v('spaces').value,caseMode:v('casemode').value,num:v('num').checked,start:int(v('start'),0,999999999,1),pad:int(v('pad'),1,10,3),pos:v('pos').value,sep:v('sep').value,prefix:v('prefix').value,suffix:v('suffix').value};
+}
+let PATHS=[],ROWS=[],SAMPLE_MODE=false,OVER=0;
+const status=document.getElementById('status'),result=document.getElementById('results'),exportBtn=document.getElementById('export');
+function loadFiles(fl){OVER=fl.length>MAX_FILES?fl.length:0;PATHS=OVER?[]:Array.from(fl,f=>f.webkitRelativePath||f.name)}
+function render(){
+  result.replaceChildren();ROWS=[];exportBtn.disabled=true;
+  if(OVER){status.textContent=tr(`That folder has ${OVER} files. The limit is ${MAX_FILES}. Choose a smaller folder or one subfolder at a time.`,`선택한 폴더에 파일이 ${OVER}개 있습니다. 한도는 ${MAX_FILES}개입니다. 더 작은 폴더나 하위 폴더 하나씩 선택해 주세요.`);return}
+  if(!PATHS.length){status.textContent=tr('Choose a folder, or try the example names.','폴더를 선택하거나 예시 이름으로 해 보세요.');return}
+  ROWS=planRenames(PATHS,readRules());
+  const c=summary(ROWS);
+  status.textContent=(SAMPLE_MODE?tr('Example (made-up names). ','예시(가상 파일 이름). '):'')+tr(`${ROWS.length} files: ${c.ok} will change, ${c.same} unchanged, ${c.bad} problems.`,`파일 ${ROWS.length}개: 바뀜 ${c.ok}, 그대로 ${c.same}, 문제 ${c.bad}.`);
+  const table=document.createElement('table'),head=document.createElement('tr');
+  for(const [en,ko] of [['Folder','폴더'],['Before','바꾸기 전'],['After','바꾼 후'],['Status','상태']]){const th=document.createElement('th');th.textContent=tr(en,ko);head.append(th)}
+  table.append(head);
+  for(const r of ROWS.slice(0,MAX_ROWS)){
+    const tr_=document.createElement('tr');tr_.className=r.status==='bad'?'bad':r.status==='same'?'same':'';
+    const cells=[r.dir||'.',r.before,r.status==='same'?'':r.after,tr(...STATUS[r.status])+(r.reason?': '+tr(...REASON[r.reason]):'')];
+    for(const text of cells){const td=document.createElement('td');td.textContent=text;tr_.append(td)}
+    table.append(tr_);
+  }
+  result.append(table);
+  if(ROWS.length>MAX_ROWS){const p=document.createElement('p');p.textContent=tr(`Showing the first ${MAX_ROWS} rows. The CSV has all ${ROWS.length}.`,`처음 ${MAX_ROWS}행만 표시합니다. CSV에는 ${ROWS.length}행이 모두 들어 있습니다.`);result.append(p)}
+  exportBtn.disabled=false;
+}
+function setLang(l){LANG=l;document.documentElement.lang=l;for(const el of document.querySelectorAll('[data-ko]')){if(el.dataset.en===undefined)el.dataset.en=el.textContent;el.textContent=el.dataset[l]}for(const b of document.querySelectorAll('#lang button'))b.setAttribute('aria-pressed',String(b.lang===l));render()}
+if(document.querySelectorAll){
+  for(const b of document.querySelectorAll('#lang button'))b.onclick=()=>setLang(b.lang);
+  document.getElementById('files').onchange=e=>{SAMPLE_MODE=false;loadFiles(e.target.files);render()};
+  document.getElementById('sample').onclick=()=>{SAMPLE_MODE=true;OVER=0;PATHS=SAMPLE.slice();render()};
+  for(const el of document.querySelectorAll('fieldset input,fieldset select'))el.oninput=render;
+  exportBtn.onclick=()=>{const blob=new Blob([csvText(ROWS)],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='rename-preview.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+  setLang(LANG);
+}
+</script></html>
