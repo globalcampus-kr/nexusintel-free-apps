@@ -1,5 +1,19 @@
 # NexusIntel Free Apps
 
+## CSV Compare 1.0.0
+
+Compare two CSV exports by a unique ID column and see which records were added, removed or changed. Runs offline in desktop Chrome or Edge. Files are not uploaded and the originals are not changed.
+
+[Download the ZIP and verify its checksum](https://nexusintel-report.com/apps/en/csv-compare/download/) · [Korean guide](https://nexusintel-report.com/apps/csv-compare/)
+
+1. Extract the ZIP and keep CSVCompare.html, csv-compare.js, ui.js and style.css together.
+2. Open CSVCompare.html, choose the earlier and later UTF-8 CSV and type the exact ID column name.
+3. Read the differences or download them as CSV.
+
+Example with made-up data: A1 price changes from 5 to 6, A2 is removed and A3 is added.
+
+Limits: up to 5 MiB, 10,000 data rows and 100 columns per file. Both files need the same column names and nonempty unique IDs. Added and removed records show the ID only. Exported cells that start like a spreadsheet formula get an apostrophe prefix. XLSX is not supported.
+
 ## PDF Merge & Split 1.0.1
 
 Join several PDFs, keep only the pages you need, or split every N pages. Runs offline in desktop Chrome or Edge. Nothing is uploaded and the originals are not changed.
